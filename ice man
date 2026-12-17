@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ICE MAN | Dijital Menü & WhatsApp Sipariş</title>
+  <style>
+    :root {
+      --bg: #0d0d0f;
+      --card: #17171b;
+      --card-2: #202026;
+      --gold: #f5b921;
+      --gold-soft: rgba(245, 185, 33, 0.14);
+      --text: #f7f7f9;
+      --muted: #b3b3be;
+      --border: rgba(245, 185, 33, 0.24);
+      --green: #25d366;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #1d180a 0%, var(--bg) 45%);
+      color: var(--text);
+      padding-bottom: 120px;
+      line-height: 1.45;
+    }
+
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    header {
+      text-align: center;
+      background: linear-gradient(160deg, #1b170c, #121215);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .tagline-top {
+      font-size: 13px;
+      color: var(--gold);
+      font-style: italic;
+      margin-bottom: 4px;
+    }
+
+    h1 {
+      font-size: 32px;
+      letter-spacing: 2px;
+      color: var(--gold);
+      font-weight: 900;
+    }
+
+    .sub-services {
+      font-size: 12px;
+      letter-spacing: 2px;
+      color: var(--muted);
+      margin: 4px 0 8px;
+      font-weight: 600;
+    }
+
+    .tagline-bottom {
+      font-size: 13px;
+      color: #e6e6ec;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--gold-soft);
+      border-left: 4px solid var(--gold);
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin: 22px 0 12px;
+    }
+
+    .section-title h2 {
+      font-size: 17px;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .badge-price {
+      background: var(--gold);
+      color: #111;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 420px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .card-compact {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+    }
+
+    .item-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .item-desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .item-price {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--gold);
+      margin-top: 6px;
+    }
+
+    .qty-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card-2);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 4px 6px;
+    }
+
+    .card-compact .qty-box {
+      justify-content: space-between;
+    }
+
+    .qty-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: none;
+      background: var(--gold);
+      color: #111;
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .qty-btn:active {
+      transform: scale(0.95);
+    }
+
+    .qty-val {
+      min-width: 20px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .note-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-top: 20px;
+    }
+
+    .note-box label {
+      display: block;
+      font-size: 13px;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .note-box input,
+    .note-box textarea {
+      width: 100%;
+      background: var(--card-2);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: var(--text);
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .note-box textarea {
+      margin-bottom: 0;
+      resize: vertical;
+      min-height: 64px;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 24px;
+      padding: 18px 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    footer strong {
+      color: var(--text);
+    }
+
+    .cart-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(18, 18, 22, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 12px 16px;
+      z-index: 50;
+    }
+
+    .cart-inner {
+      max-width: 640px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .cart-total-label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .cart-total-val {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .wp-btn {
+      background: var(--green);
+      color: #091b10;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .wp-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="tagline-top">Gerçek Lezzet Burada... ♡</div>
+      <h1>ICE MAN</h1>
+      <div class="sub-services">ICE CREAM • WAFFLE • TOAST</div>
+      <div class="tagline-bottom">Dondurmanın En Tatlı Hali Ice Man'da! ♡</div>
+    </header>
+
+    <!-- KOVA WAFFLE -->
+    <div class="section-title">
+      <h2>Kova Waffle</h2>
+    </div>
+    <div class="grid" id="waffle-list"></div>
+
+    <!-- EKSTRA SOSLAR -->
+    <div class="section-title">
+      <h2>Ekstra Soslar</h2>
+      <span class="badge-price">+25 TL</span>
+    </div>
+    <div class="grid grid-2" id="sos-list"></div>
+
+    <!-- EKSTRA DRAJELER -->
+    <div class="section-title">
+      <h2>Ekstra Drajeler</h2>
+      <span class="badge-price">+50 TL</span>
+    </div>
+    <div class="grid grid-2" id="draje-list"></div>
+
+    <!-- TOST ÇEŞİTLERİ -->
+    <div class="section-title">
+      <h2>Tost Çeşitleri</h2>
+    </div>
+    <div class="grid" id="tost-list"></div>
+
+    <!-- ADRES & NOT -->
+    <div class="note-box">
+      <label for="customer-address">Teslimat / Masa Bilgisi</label>
+      <input id="customer-address" type="text" placeholder="Örn: Konaklı / Adres veya Masa No" />
+
+      <label for="customer-note">Sipariş Notu (İsteğe Bağlı)</label>
+      <textarea id="customer-note" placeholder="Ekstra istek veya notunuzu yazın..."></textarea>
+    </div>
+
+    <footer>
+      <p><strong>Konaklı Mall of Alanya Migros Karşısı</strong></p>
+      <p style="margin-top: 4px;">WhatsApp Sipariş Hattı: <strong>0542 554 18 44</strong></p>
+      <p style="margin-top: 6px; color: var(--gold);">Siparişler sadece WhatsApp üzerinden alınmaktadır. • Ice Man Sizi Bekliyor ♡</p>
+    </footer>
+  </div>
+
+  <div class="cart-bar">
+    <div class="cart-inner">
+      <div>
+        <div class="cart-total-label" id="cart-count">0 ürün seçildi</div>
+        <div class="cart-total-val" id="cart-total">0 TL</div>
+      </div>
+      <button class="wp-btn" id="wp-order-btn" disabled onclick="sendWhatsAppOrder()">
+        WhatsApp Sipariş
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "905425541844";
+    const LOCATION_INFO = "Konaklı Mall of Alanya Migros Karşısı";
+
+    const menuData = {
+      waffle: [
+        {
+          id: "kova-waffle-orta",
+          name: "Kova Waffle - Orta Boy",
+          desc: "Standart Çikolata Sosu, Beyaz Çikolata Sosu, Meyve (Muz + Çilek)",
+          price: 300,
+          compact: false
+        },
+        {
+          id: "kova-waffle-buyuk",
+          name: "Kova Waffle - Büyük Boy",
+          desc: "Standart Çikolata Sosu, Beyaz Çikolata Sosu, Meyve (Muz + Çilek)",
+          price: 350,
+          compact: false
+        }
+      ],
+      sos: [
+        { id: "sos-antep-fistigi", name: "Antepfıstığı Sosu", price: 25, compact: true },
+        { id: "sos-cilek", name: "Çilekli Sosu", price: 25, compact: true },
+        { id: "sos-bubble-gum", name: "Bubble Gum Sosu", price: 25, compact: true },
+        { id: "sos-frambuaz", name: "Frambuaz Sosu", price: 25, compact: true },
+        { id: "sos-karamel", name: "Karamel Sosu", price: 25, compact: true },
+        { id: "sos-findik", name: "Fındık Sosu", price: 25, compact: true }
+      ],
+      draje: [
+        { id: "draje-oreo", name: "Oreo", price: 50, compact: true },
+        { id: "draje-milka", name: "Milka", price: 50, compact: true },
+        { id: "draje-haribo", name: "Haribo", price: 50, compact: true },
+        { id: "draje-krep", name: "Krep Parçacıkları", price: 50, compact: true }
+      ],
+      tost: [
+        { id: "tost-kasarli", name: "Kaşarlı Tost", desc: "Tost Çeşitleri", price: 140, compact: false },
+        { id: "tost-sucuklu", name: "Sucuklu Tost", desc: "Tost Çeşitleri", price: 140, compact: false },
+        { id: "tost-karisik", name: "Karışık Tost", desc: "Tost Çeşitleri", price: 180, compact: false }
+      ]
+    };
+
+    const allItems = [
+      ...menuData.waffle,
+      ...menuData.sos,
+      ...menuData.draje,
+      ...menuData.tost
+    ];
+
+    const cart = {};
+
+    function renderGroup(items, containerId) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = items.map(item => `
+        <div class="card ${item.compact ? "card-compact" : ""}">
+          <div>
+            <div class="item-name">${item.name}</div>
+            ${item.desc ? `<div class="item-desc">${item.desc}</div>` : ""}
+            <div class="item-price">${item.price} TL</div>
+          </div>
+          <div class="qty-box">
+            <button class="qty-btn" onclick="changeQty('${item.id}', -1)" aria-label="Azalt">−</button>
+            <span class="qty-val" id="qty-${item.id}">0</span>
+            <button class="qty-btn" onclick="changeQty('${item.id}', 1)" aria-label="Artır">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function changeQty(id, delta) {
+      const current = cart[id] || 0;
+      const next = Math.max(0, current + delta);
+      if (next === 0) {
+        delete cart[id];
+      } else {
+        cart[id] = next;
+      }
+      document.getElementById(`qty-${id}`).textContent = next;
+      updateCartBar();
+    }
+
+    function updateCartBar() {
+      let totalCount = 0;
+      let totalPrice = 0;
+
+      for (const [id, qty] of Object.entries(cart)) {
+        const item = allItems.find(x => x.id === id);
+        if (item) {
+          totalCount += qty;
+          totalPrice += item.price * qty;
+        }
+      }
+
+      document.getElementById("cart-count").textContent =
+        totalCount === 0 ? "0 ürün seçildi" : `${totalCount} ürün seçildi`;
+      document.getElementById("cart-total").textContent = `${totalPrice} TL`;
+      document.getElementById("wp-order-btn").disabled = totalCount === 0;
+    }
+
+    function sendWhatsAppOrder() {
+      const selectedEntries = Object.entries(cart);
+      if (selectedEntries.length === 0) return;
+
+      let totalPrice = 0;
+      const lines = ["*ICE MAN - YENİ SİPARİŞ*", "────────────────────"];
+
+      for (const [id, qty] of selectedEntries) {
+        const item = allItems.find(x => x.id === id);
+        if (item) {
+          const lineTotal = item.price * qty;
+          totalPrice += lineTotal;
+          lines.push(`• ${qty}x ${item.name} — ${lineTotal} TL`);
+        }
+      }
+
+      const address = document.getElementById("customer-address").value.trim();
+      const note = document.getElementById("customer-note").value.trim();
+
+      lines.push("────────────────────");
+      lines.push(`*Toplam Tutar:* ${totalPrice} TL`);
+      lines.push(`*Şube / Bölge:* ${LOCATION_INFO}`);
+      if (address) {
+        lines.push(`*Adres / Masa:* ${address}`);
+      }
+      if (note) {
+        lines.push(`*Not:* ${note}`);
+      }
+
+      const encodedText = encodeURIComponent(lines.join("\n"));
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedText}`;
+      window.open(url, "_blank");
+    }
+
+    renderGroup(menuData.waffle, "waffle-list");
+    renderGroup(menuData.sos, "sos-list");
+    renderGroup(menuData.draje, "draje-list");
+    renderGroup(menuData.tost, "tost-list");
+  </script>
+</body>
+</html>
